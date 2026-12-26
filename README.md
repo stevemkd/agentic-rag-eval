@@ -1,13 +1,14 @@
 <div align="center">
 
-# Agentic Hybrid RAG & Evaluation Platform
+<img src="./assets/social-preview.svg" alt="Agentic Hybrid RAG & Evaluation Platform" width="100%" />
 
-**Production-style Retrieval-Augmented Generation service with Hybrid BM25 + Vector RRF fusion, agentic query planning, prompt-injection guardrails, inline citations, SQLite tracing, and CI evaluation gates.**
+<br />
 
 [![CI & RAG Eval Gate](https://github.com/stevemkd/agentic-rag-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/stevemkd/agentic-rag-eval/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-c084fc?style=flat-square)](./LICENSE)
 ![OpenAI Compatible](https://img.shields.io/badge/LLM-OpenAI%20%7C%20Groq%20%7C%20Ollama-111827?style=flat-square)
 
 </div>
@@ -157,3 +158,7 @@ src/agentic_rag/
 - Optional pgvector / Qdrant backend adapter for multi-million-chunk corpora
 - Cross-encoder reranker stage behind a feature flag
 - OpenTelemetry OTLP exporter alongside SQLite tracing
+
+## Contributing & License
+
+Contributions are welcome—see [CONTRIBUTING.md](./CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md). Licensed under the [MIT License](./LICENSE).

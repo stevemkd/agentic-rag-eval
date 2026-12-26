@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a bug, crash, or incorrect retrieval/eval result
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Commands, query payload, or test case that triggers the issue.
+      placeholder: |
+        PYTHONPATH=src python -m agentic_rag.cli ask "..."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Python 3.12, OS, Docker / local, LLM provider"
