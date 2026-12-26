@@ -25,11 +25,17 @@ from agentic_rag.schemas import (
 )
 from agentic_rag.tracing import TraceStore
 
-_COMPARE_RE = re.compile(r"\b(compare|versus|vs\.?|difference between|better than|trade-?offs?)\b", re.I)
-_MULTI_HOP_RE = re.compile(r"\b(and how|and what|both|together|combine|step by step|pipeline)\b", re.I)
+_COMPARE_RE = re.compile(
+    r"\b(compare|versus|vs\.?|difference between|better than|trade-?offs?)\b",
+    re.IGNORECASE,
+)
+_MULTI_HOP_RE = re.compile(
+    r"\b(and how|and what|both|together|combine|step by step|pipeline)\b",
+    re.IGNORECASE,
+)
 _OUT_OF_SCOPE_HINT_RE = re.compile(
     r"\b(weather|stock price|recipe|horoscope|score of|flight|bitcoin price|president of)\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -45,12 +51,12 @@ def classify_intent(query: str) -> QueryIntent:
 
 def decompose_query(query: str, intent: QueryIntent) -> list[str]:
     if intent == "comparison":
-        parts = re.split(r"\b(?:vs\.?|versus|and|compared to|with)\b", query, flags=re.I)
+        parts = re.split(r"\b(?:vs\.?|versus|and|compared to|with)\b", query, flags=re.IGNORECASE)
         cleaned = [p.strip(" ?.,") for p in parts if len(p.strip(" ?.,")) >= 4]
         if len(cleaned) >= 2:
             return [query, *cleaned[:2]]
     elif intent == "multi_hop":
-        parts = re.split(r"\b(?:and how|and what|and why|and also)\b", query, flags=re.I)
+        parts = re.split(r"\b(?:and how|and what|and why|and also)\b", query, flags=re.IGNORECASE)
         cleaned = [p.strip(" ?.,") for p in parts if len(p.strip(" ?.,")) >= 5]
         if len(cleaned) >= 2:
             return [query, *cleaned[:2]]

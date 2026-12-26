@@ -29,9 +29,7 @@ def tokenize(text: str) -> list[str]:
         # Light suffix normalization keeps lexical matching crisp without external NLP libs.
         if len(cleaned) > 5 and cleaned.endswith("ing"):
             cleaned = cleaned[:-3]
-        elif len(cleaned) > 4 and cleaned.endswith("ed"):
-            cleaned = cleaned[:-2]
-        elif len(cleaned) > 4 and cleaned.endswith("es"):
+        elif len(cleaned) > 4 and cleaned.endswith(("ed", "es")):
             cleaned = cleaned[:-2]
         elif len(cleaned) > 3 and cleaned.endswith("s") and not cleaned.endswith("ss"):
             cleaned = cleaned[:-1]
@@ -43,7 +41,7 @@ def _char_ngrams(text: str, n: int = 3) -> list[str]:
     compact = re.sub(r"\s+", " ", text.lower()).strip()
     if len(compact) < n:
         return [compact] if compact else []
-    return [compact[i : i + n] for i in range(0, len(compact) - n + 1)]
+    return [compact[i : i + n] for i in range(len(compact) - n + 1)]
 
 
 class HybridIndex:

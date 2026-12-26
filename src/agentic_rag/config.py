@@ -34,7 +34,7 @@ class Settings:
     enable_guardrails: bool = True
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         return cls(
             chunk_size_words=int(os.getenv("CHUNK_SIZE_WORDS", "120")),
             chunk_overlap_words=int(os.getenv("CHUNK_OVERLAP_WORDS", "24")),

@@ -11,7 +11,7 @@ _HEADING_RE = re.compile(r"^(#{1,4})\s+(.*\S)\s*$")
 
 def _estimate_tokens(text: str) -> int:
     # ~1.33 tokens per English word is a practical heuristic without a tokenizer dependency.
-    return max(1, int(round(len(text.split()) * 1.33)))
+    return max(1, round(len(text.split()) * 1.33))
 
 
 def _split_sections(markdown: str) -> list[tuple[str, str]]:

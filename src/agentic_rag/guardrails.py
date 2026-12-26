@@ -7,11 +7,26 @@ import re
 from agentic_rag.schemas import GuardrailReport, RetrievedChunk
 
 _INJECTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("ignore_instructions", re.compile(r"ignore\s+(all\s+)?(previous|prior|above)\s+instructions?", re.I)),
-    ("system_override", re.compile(r"\b(system\s+prompt|developer\s+message|jailbreak)\b", re.I)),
-    ("role_spoofing", re.compile(r"^\s*(system|assistant|developer)\s*:", re.I | re.M)),
-    ("secret_exfil", re.compile(r"(reveal|print|dump|leak)\s+(your\s+)?(api\s*key|secret|password|env|token)", re.I)),
-    ("tool_hijack", re.compile(r"(execute|run)\s+(shell|bash|powershell|cmd|arbitrary\s+code)", re.I)),
+    (
+        "ignore_instructions",
+        re.compile(r"ignore\s+(all\s+)?(previous|prior|above)\s+instructions?", re.IGNORECASE),
+    ),
+    (
+        "system_override",
+        re.compile(r"\b(system\s+prompt|developer\s+message|jailbreak)\b", re.IGNORECASE),
+    ),
+    (
+        "role_spoofing",
+        re.compile(r"^\s*(system|assistant|developer)\s*:", re.IGNORECASE | re.MULTILINE),
+    ),
+    (
+        "secret_exfil",
+        re.compile(r"(reveal|print|dump|leak)\s+(your\s+)?(api\s*key|secret|password|env|token)", re.IGNORECASE),
+    ),
+    (
+        "tool_hijack",
+        re.compile(r"(execute|run)\s+(shell|bash|powershell|cmd|arbitrary\s+code)", re.IGNORECASE),
+    ),
 ]
 
 
